@@ -1,0 +1,147 @@
+/* Lantern Sky Courier stage: a full-window canvas with two glass
+   panels (title and end-of-route) floating over the sunset. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #1b1026;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #fff3dd;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 10%, #3a1c44 0%, #1b1026 70%);
+}
+
+#sky {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+#sky:active { cursor: grabbing; }
+
+.panel {
+  position: absolute;
+  left: 4.5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(400px, 42vw);
+  padding: 26px 30px 22px;
+  border: 1px solid rgba(255, 190, 110, 0.45);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(43, 18, 52, 0.88), rgba(24, 12, 38, 0.82));
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(255, 140, 60, 0.08);
+  backdrop-filter: blur(3px);
+}
+
+.panel.hidden { display: none; }
+
+.kicker {
+  margin: 0 0 6px;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #ffb96e;
+}
+
+.panel h1, .panel h2 {
+  margin: 0 0 12px;
+  font-size: 52px;
+  line-height: 1.02;
+  font-weight: 700;
+  color: #ffe9c4;
+  text-shadow: 0 0 26px rgba(255, 150, 60, 0.55), 0 3px 0 rgba(90, 30, 10, 0.6);
+}
+
+.panel h2 { font-size: 42px; }
+
+.brief {
+  margin: 0 0 14px;
+  font-size: 16.5px;
+  line-height: 1.45;
+  color: #f6dfba;
+}
+
+.brief strong { color: #ffd27a; }
+
+.keys {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 12.5px;
+  line-height: 2;
+  color: #e8cfa5;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  margin-right: 3px;
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 200, 130, 0.55);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  background: rgba(255, 170, 80, 0.14);
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 11.5px;
+  text-align: center;
+  color: #ffe9c4;
+}
+
+.panel button {
+  display: inline-block;
+  padding: 13px 34px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffc46b, #f07f2e);
+  box-shadow: 0 6px 22px rgba(240, 127, 46, 0.5), inset 0 1px 0 #ffe9c4;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #431c05;
+  cursor: pointer;
+}
+
+.panel button:hover { filter: brightness(1.08); }
+.panel button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 3px; }
+
+.fine {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  font-style: italic;
+  color: #c9a97e;
+}
+
+#end-stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 18px;
+  margin: 0 0 18px;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 13.5px;
+}
+
+#end-stats dt { color: #c9a97e; letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; padding-top: 2px; }
+#end-stats dd { margin: 0; color: #ffe9c4; font-weight: 700; }
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

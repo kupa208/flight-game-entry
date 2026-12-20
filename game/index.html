@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Sky Courier</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='10' ry='13' fill='%23ffb96e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" width="1280" height="720"
+    aria-label="Lantern Sky Courier: fly a lantern paper plane through eight glowing rings over a sunset river valley, then land on the village runway"></canvas>
+
+  <section id="panel-title" class="panel">
+    <p class="kicker">Sunset mail run &middot; river valley route</p>
+    <h1>Lantern Sky<br>Courier</h1>
+    <p class="brief">
+      Thread <strong>8 glowing rings</strong> in order over the river,
+      mind the stone towers, the birds and the crosswind, then set the
+      lantern plane down gently on the short village runway.
+    </p>
+    <ul class="keys">
+      <li><kbd>&larr;</kbd><kbd>&rarr;</kbd> or <kbd>A</kbd><kbd>D</kbd> bank</li>
+      <li><kbd>&uarr;</kbd><kbd>&darr;</kbd> or <kbd>W</kbd><kbd>S</kbd> climb / sink</li>
+      <li><kbd>Shift</kbd> boost &middot; <kbd>Space</kbd> wind brake</li>
+      <li>Drag the mouse to lean the wings &middot; <kbd>P</kbd> autopilot &middot; <kbd>M</kbd> mute</li>
+    </ul>
+    <button id="btn-start" type="button">Take off</button>
+    <p class="fine">A complete offline flight game. Canvas art, synthesized sound, no downloads.</p>
+  </section>
+
+  <section id="panel-end" class="panel hidden" aria-live="polite">
+    <p class="kicker" id="end-kicker">Route complete</p>
+    <h2 id="end-title">Delivered</h2>
+    <p class="brief" id="end-text"></p>
+    <dl id="end-stats"></dl>
+    <button id="btn-again" type="button">Fly again</button>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
